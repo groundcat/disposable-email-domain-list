@@ -1,6 +1,9 @@
 import threading
 import time
 
+import pytest
+
+from disposable_domains.config import DEFAULT_RESOLVERS, RESOLVER_OPERATORS
 from disposable_domains.dns_check import DnsStatus, classify_domain, scan_domains
 
 
@@ -29,13 +32,38 @@ def test_classify_domain_inactive_only_on_conclusive_consensus(monkeypatch):
     assert result.status is DnsStatus.INACTIVE
 
 
-def test_classify_domain_inactive_when_resolvers_have_no_mx_even_with_errors(monkeypatch):
-    responses = {"1.1.1.1": "no_mx", "8.8.8.8": "timeout"}
+@pytest.mark.parametrize(
+    ("responses", "expected"),
+    [
+        ({"1.1.1.1": "no_mx", "8.8.8.8": "timeout"}, DnsStatus.UNKNOWN),
+        ({"1.1.1.1": "timeout", "8.8.8.8": "timeout", "9.9.9.9": "timeout"}, DnsStatus.UNKNOWN),
+        ({"1.1.1.1": "no_nameservers", "8.8.8.8": "error:YXDOMAIN"}, DnsStatus.UNKNOWN),
+        # Both Quad9 addresses blocking a domain is still one operator's opinion.
+        ({"1.1.1.1": "timeout", "9.9.9.9": "nxdomain", "149.112.112.112": "nxdomain"}, DnsStatus.UNKNOWN),
+        ({"1.1.1.1": "timeout", "8.8.8.8": "nxdomain", "9.9.9.9": "nxdomain"}, DnsStatus.INACTIVE),
+        ({"1.1.1.1": "nxdomain", "8.8.8.8": "nxdomain", "9.9.9.9": "mx"}, DnsStatus.ACTIVE),
+    ],
+)
+def test_classify_domain_needs_two_operators_to_be_inactive(monkeypatch, responses, expected):
     monkeypatch.setattr("disposable_domains.dns_check.query_mx", lambda domain, resolver: responses[resolver])
 
-    result = classify_domain("example.com", resolvers=("1.1.1.1", "8.8.8.8"))
+    assert classify_domain("example.com", resolvers=tuple(responses)).status is expected
 
-    assert result.status is DnsStatus.INACTIVE
+
+def test_every_default_resolver_has_an_operator():
+    assert set(DEFAULT_RESOLVERS) == set(RESOLVER_OPERATORS)
+
+
+def test_scan_domains_logs_resolver_outcomes(monkeypatch, caplog):
+    responses = {"1.1.1.1": "timeout", "8.8.8.8": "no_mx"}
+    monkeypatch.setattr("disposable_domains.dns_check.query_mx", lambda domain, resolver: responses[resolver])
+
+    with caplog.at_level("INFO"):
+        scan_domains({"a.example", "b.example"}, resolvers=("1.1.1.1", "8.8.8.8"), workers=2)
+
+    assert "Resolver 1.1.1.1 outcomes: timeout=2" in caplog.text
+    assert "All resolver outcomes: no_mx=2, timeout=2" in caplog.text
+    assert "unknown=2" in caplog.text
 
 
 def test_scan_domains_uses_bounded_concurrency(monkeypatch):

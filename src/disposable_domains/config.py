@@ -15,6 +15,19 @@ DEFAULT_RESOLVERS = (
     "208.67.220.220",
 )
 
+# Resolvers run by the same operator share filtering and outages, so they count
+# as one opinion. Addresses not listed here count as their own operator.
+RESOLVER_OPERATORS = {
+    "1.1.1.1": "cloudflare",
+    "1.0.0.1": "cloudflare",
+    "8.8.8.8": "google",
+    "8.8.4.4": "google",
+    "9.9.9.9": "quad9",
+    "149.112.112.112": "quad9",
+    "208.67.222.222": "opendns",
+    "208.67.220.220": "opendns",
+}
+
 
 @dataclass(frozen=True)
 class Paths:

@@ -37,7 +37,8 @@ def main(argv: list[str] | None = None) -> int:
         f"cached_inactive={summary.skipped_cached_inactive}, "
         f"active={summary.active}, "
         f"newly_inactive={summary.newly_inactive}, "
-        f"unknown_kept={summary.unknown}, "
+        f"unknown_kept={summary.unknown_kept}, "
+        f"unknown_not_listed={summary.unknown_not_listed}, "
         f"output={summary.output}"
     )
     return 0

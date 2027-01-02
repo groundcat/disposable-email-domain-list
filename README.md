@@ -5,9 +5,9 @@ disposable email services.
 
 The updater aggregates public disposable-domain feeds, normalizes messy source
 formats, removes known legitimate mail providers from `allowlist.txt`, and keeps
-only domains that either still have MX records or could not be conclusively
-classified as inactive. Domains that every configured public DNS resolver agrees
-are inactive are written to `cache/inactive_domains.txt` and skipped on future
+domains that still have MX records, plus already listed domains whose status could
+not be determined. Domains confirmed inactive by at least two independent DNS
+operators are written to `cache/inactive_domains.txt` and skipped on future
 runs.
 
 ## Download
@@ -25,9 +25,12 @@ runs.
 5. Skip domains already recorded in `cache/inactive_domains.txt`.
 6. Query MX records across multiple public DNS resolvers.
 7. Keep domains with any confirmed MX record.
-8. Mark a domain inactive when no public resolver returns an MX record, even if
-   the non-MX responses are a mix of NXDOMAIN, no-answer, timeout, or DNS error.
-9. Cache inactive domains so future runs can skip them.
+8. Mark a domain inactive when no resolver returns an MX record and resolvers from
+   at least two different operators answer NXDOMAIN or no MX. Timeouts and DNS
+   errors do not count as evidence.
+9. Treat every other domain as unknown: never cache it, keep it if it was already
+   listed, and do not add it if it was not.
+10. Cache inactive domains so future runs can skip them.
 
 ## Local Development
 

@@ -18,7 +18,8 @@ class UpdateSummary:
     allowlisted: int
     active: int
     newly_inactive: int
-    unknown: int
+    unknown_kept: int
+    unknown_not_listed: int
     output: int
 
 
@@ -32,12 +33,15 @@ def run_update(paths: Paths, resolvers: tuple[str, ...] = DEFAULT_RESOLVERS, wor
 
     allowlist = read_domain_file(paths.allowlist)
     inactive_cache = read_domain_file(paths.inactive_cache)
+    previously_listed = read_domain_file(paths.domains_txt)
     skipped_cached_inactive = len(fetched_domains & inactive_cache)
 
     candidates = fetched_domains - allowlist - inactive_cache
     active, newly_inactive, unknown = scan_domains(candidates, resolvers=resolvers, workers=workers)
 
-    output = active | unknown
+    # An inconclusive scan changes nothing: listed domains stay, new ones wait.
+    unknown_kept = unknown & previously_listed
+    output = active | unknown_kept
     inactive_cache = inactive_cache | newly_inactive
 
     write_domain_file(paths.allowlist, allowlist)
@@ -45,8 +49,8 @@ def run_update(paths: Paths, resolvers: tuple[str, ...] = DEFAULT_RESOLVERS, wor
         paths.inactive_cache,
         inactive_cache,
         header=(
-            "Domains below were confirmed inactive by consensus across all configured DNS\n"
-            "resolvers. The updater keeps this sorted and reuses it to skip future scans."
+            "Domains below are skipped by future scans. New entries need NXDOMAIN or no-MX\n"
+            "answers from at least two DNS operators; entries cached before 2027-01-02 did not."
         ),
     )
     write_domain_file(paths.domains_txt, output)
@@ -58,6 +62,7 @@ def run_update(paths: Paths, resolvers: tuple[str, ...] = DEFAULT_RESOLVERS, wor
         allowlisted=len(fetched_domains & allowlist),
         active=len(active),
         newly_inactive=len(newly_inactive),
-        unknown=len(unknown),
+        unknown_kept=len(unknown_kept),
+        unknown_not_listed=len(unknown - unknown_kept),
         output=len(output),
     )
