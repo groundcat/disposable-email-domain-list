@@ -15,6 +15,8 @@
 8chan.co
 8shield.net
 aaathats3as.com
+aapt.net.au
+afternic.com
 aim.com
 airmail.cc
 airpost.net
@@ -23,6 +25,7 @@ alice.it
 aliceadsl.fr
 allmail.net
 amorki.pl
+angi.com
 anonaddy.com
 anonaddy.me
 antichef.com
@@ -44,6 +47,7 @@ bol.com.br
 brainonfire.net
 btinternet.com
 c2.hu
+cafe24.com
 caliburn.us
 caramail.com
 centurytel.net
@@ -58,6 +62,7 @@ cock.lu
 com.ar
 comcast.net
 cox.net
+craigslist.org
 cumallover.me
 dfgh.net
 dicksinhisan.us
@@ -73,6 +78,7 @@ emailengine.org
 emailgroups.net
 emailplus.org
 emailuser.net
+embassysuites.com
 eml.cc
 example.com
 example.net
@@ -108,11 +114,14 @@ fastmail.us
 fastmailbox.net
 fastmessaging.com
 fea.st
+feedspot.com
 firemail.cc
 fmail.co.uk
 fmailbox.com
 fmgirl.com
 fmguy.com
+forwardemail.net
+foxwoods.com
 free.fr
 freemail.hu
 freenet.de
@@ -138,6 +147,7 @@ hitler.rocks
 home.de
 home.nl
 homemail.co.za
+hongkong.com
 horsefucker.org
 hotmail.be
 hotmail.ca
@@ -195,6 +205,7 @@ iol.it
 jetemail.net
 juno.com
 justemail.net
+keemail.me
 laposte.net
 latinservice.net
 lendscape.com
@@ -265,6 +276,7 @@ mailup.net
 mailworks.org
 me.com
 memeware.net
+mijnhva.nl
 mindless.com
 ml1.net
 mm.st
@@ -275,6 +287,7 @@ myfastmail.com
 mymacmail.com
 myyahoo.com
 naver.com
+netherlandsandyou.nl
 netscape.com
 netscape.net
 neuf.fr
@@ -286,6 +299,7 @@ nus.edu.sg
 nus.edu.sgimap-mail.com
 o2.pl
 onet.pl
+opayq.com
 optonline.net
 optusnet.com.au
 orange.fr
@@ -326,6 +340,7 @@ outlook.sg
 outlook.sk
 ownmail.net
 passmail.com
+passmail.net
 petml.com
 planet.nl
 pm.me
@@ -340,6 +355,7 @@ protonmail.com
 qq.com
 rambler.ru
 ravemail.co.za
+reagan.com
 realemail.net
 reallyfast.biz
 reallyfast.info
@@ -352,7 +368,10 @@ rocketmail.com
 ruffrey.com
 rushpost.com
 safe-mail.net
+sanook.com
+santamonica.com
 sbcglobal.net
+scientist.com
 sent.as
 sent.at
 sent.com
@@ -362,6 +381,7 @@ shitposting.agency
 shitware.nl
 sibmail.com
 silomails.com
+simplelogin.co
 simplelogin.com
 simplelogin.fr
 sina.com
@@ -372,6 +392,7 @@ slmails.com
 sneakemail.com
 snkmail.com
 sohu.com
+spamarrest.com
 spamcannon.com
 spamcannon.net
 spamgourmet.com
@@ -408,6 +429,7 @@ uol.com.br
 verizon.net
 veryfast.biz
 veryspeedy.net
+vfemail.net
 virgilio.it
 voila.fr
 waifu.club
@@ -416,6 +438,7 @@ warpmail.net
 web.de
 webmail.co.za
 websurfer.co.za
+werk.nl
 windowslive.com
 windstream.net
 workmail.co.za
@@ -452,6 +475,7 @@ yahoo.ie
 yahoo.in
 yahoo.it
 yahoo.se
+yandex.net
 yandex.ru
 yeah.net
 yepmail.net
