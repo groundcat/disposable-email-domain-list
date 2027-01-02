@@ -42,4 +42,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Update disposable email domain list"
-          file_pattern: "allowlist.txt cache/inactive_domains.txt domains.txt domains.json"
+          file_pattern: "allowlist.txt cache/inactive_domains.txt domains.txt domains.json domains_unscanned.txt domains_unscanned.json"

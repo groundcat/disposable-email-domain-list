@@ -28,6 +28,8 @@ RESOLVER_OPERATORS = {
     "208.67.220.220": "opendns",
 }
 
+PUBLIC_SUFFIX_LIST_URL = "https://publicsuffix.org/list/public_suffix_list.dat"
+
 
 @dataclass(frozen=True)
 class Paths:
@@ -37,6 +39,8 @@ class Paths:
     inactive_cache: Path
     domains_txt: Path
     domains_json: Path
+    unscanned_txt: Path
+    unscanned_json: Path
 
     @classmethod
     def from_root(cls, root: Path) -> "Paths":
@@ -48,4 +52,6 @@ class Paths:
             inactive_cache=root / "cache" / "inactive_domains.txt",
             domains_txt=root / "domains.txt",
             domains_json=root / "domains.json",
+            unscanned_txt=root / "domains_unscanned.txt",
+            unscanned_json=root / "domains_unscanned.json",
         )

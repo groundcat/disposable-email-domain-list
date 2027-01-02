@@ -39,7 +39,8 @@ def main(argv: list[str] | None = None) -> int:
         f"newly_inactive={summary.newly_inactive}, "
         f"unknown_kept={summary.unknown_kept}, "
         f"unknown_not_listed={summary.unknown_not_listed}, "
-        f"output={summary.output}"
+        f"output={summary.output}, "
+        f"unscanned={'unchanged' if summary.unscanned is None else summary.unscanned}"
     )
     return 0
 

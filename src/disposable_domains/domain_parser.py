@@ -60,6 +60,18 @@ def parse_domains(content: str, content_type: str = "", source_url: str = "") ->
     return domains
 
 
+def collapse_subdomains(domains: set[str]) -> set[str]:
+    """Drop every domain that has a parent domain in the same set."""
+    return {domain for domain in domains if not any(parent in domains for parent in _parents(domain))}
+
+
+def _parents(domain: str) -> Iterator[str]:
+    _, _, parent = domain.partition(".")
+    while parent:
+        yield parent
+        _, _, parent = parent.partition(".")
+
+
 def _flatten_json(value: object) -> Iterator[object]:
     if isinstance(value, dict):
         for item in value.values():

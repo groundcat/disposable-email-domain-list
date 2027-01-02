@@ -1,4 +1,4 @@
-from disposable_domains.domain_parser import normalize_domain, parse_domains
+from disposable_domains.domain_parser import collapse_subdomains, normalize_domain, parse_domains
 
 
 def test_normalize_domain_handles_noise_and_idna():
@@ -19,3 +19,19 @@ def test_parse_domains_handles_json_and_messy_text():
         "b.example",
         "c.example",
     }
+
+
+def test_collapse_subdomains_keeps_topmost_listed_domain():
+    assert collapse_subdomains({"bar.com", "foo.bar.com", "a.b.foo.bar.com"}) == {"bar.com"}
+
+
+def test_collapse_subdomains_never_invents_a_parent():
+    domains = {"foo.bar.com", "baz.bar.com"}
+
+    assert collapse_subdomains(domains) == domains
+
+
+def test_collapse_subdomains_compares_whole_labels():
+    domains = {"bar.com", "notbar.com", "bar.com.example"}
+
+    assert collapse_subdomains(domains) == domains
